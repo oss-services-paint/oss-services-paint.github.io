@@ -1,36 +1,295 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OSS Services Paint</title>
-<meta name="description" content="The OSS Services Paint website is being prepared.">
-<meta name="theme-color" content="#1f4d3f">
-<style>
-  :root { --paint: #1f4d3f; --plaster: #efe9dd; --ink: #24211c; }
-  * { box-sizing: border-box; margin: 0; }
-  body {
-    min-height: 100vh; min-height: 100svh;
-    display: grid; grid-template-rows: 1fr auto;
-    background: var(--plaster); color: var(--ink);
-    font-family: "Avenir Next", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
-  header {
-    display: flex; align-items: flex-end;
-    padding: 3rem clamp(1.5rem, 6vw, 6rem) clamp(1.5rem, 4vw, 3rem);
-    background: var(--paint); color: var(--plaster);
-  }
-  h1 {
-    font-size: clamp(3.25rem, 14vw, 11rem); font-weight: 700;
-    line-height: .92; letter-spacing: -.01em;
-  }
-  h1 span { display: block; }
-  main { padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 6vw, 6rem) clamp(3rem, 7vw, 6rem); }
-  p { max-width: 34ch; font-size: clamp(1.2rem, 2.2vw, 1.6rem); line-height: 1.4; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OSS | One stop solution for paint and painting</title>
+<meta name="description" content="Paint, painters and supplies in India from one place, for homes, businesses and direct orders. Try colours on a real house and room, see products and prices in rupees and ask for a quote.">
+<meta name="theme-color" content="#0F4A4F">
+<meta property="og:title" content="OSS | One stop solution for paint">
+<meta property="og:description" content="Try colours on a real house, see products and prices, ask for a quote.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://oss-services-paint.github.io/img/share.jpg">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/outside.webp?v=38e977a3" media="(min-width: 761px)">
+<link rel="preload" as="image" href="img/outside-m.webp?v=38e977a3" media="(max-width: 760px)">
+<link rel="stylesheet" href="style.css?v=38e977a3">
 </head>
 <body>
-<header><h1><span>OSS</span> <span>Services</span> <span>Paint</span></h1></header>
-<main><p>Our website is on its way. Please check back soon.</p></main>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="nav-mark" href="#top" aria-label="OSS one stop solution, back to top"><svg viewBox="0 0 19.2 10" aria-hidden="true"><use href="img/logo.svg#mark"/></svg><span>one stop solution</span></a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#layers">The paint job</a>
+    <a href="#services">Services</a>
+    <a href="#who">Who it is for</a>
+    <a href="#calculator">Paint calculator</a>
+  </nav>
+  <button class="nav-cart" type="button" data-cart aria-haspopup="dialog">Cart</button>
+  <a class="btn btn-paint nav-cta" href="#quote"><span>Request a </span>quote</a>
+  <button class="nav-menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="#layers">The paint job</a>
+    <a href="#services">Services</a>
+    <a href="#who">Who it is for</a>
+    <a href="#calculator">Paint calculator</a>
+    <a href="#quote">Request a quote</a>
+  </nav>
+</div>
+
+<main id="main">
+
+<section class="hero" id="top" aria-label="Try colours on a real house">
+  <div class="scene scene-out" id="outside">
+    <div class="scene-box">
+      <div class="pic" data-pic="outside">
+        <picture><source media="(max-width: 760px)" srcset="img/outside-m.webp?v=38e977a3"><img src="img/outside.webp?v=38e977a3" width="2860" height="3400" alt="A white villa with arched windows, a balcony and a tiled roof" fetchpriority="high"></picture>
+      </div>
+      <span class="scene-shade" aria-hidden="true"></span>
+      <button class="turn turn-back" type="button" data-turn="-1" aria-label="Previous house"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12l7.5 7.5"/></svg></button>
+      <button class="turn turn-on" type="button" data-turn="1" aria-label="Next house"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
+      <p class="photo-name" role="status"></p>
+      <svg class="hero-mark" viewBox="0 0 19.2 10" aria-hidden="true">
+        <mask id="pen" maskUnits="userSpaceOnUse" x="-1" y="-1" width="21.2" height="12"><path pathLength="1" d="M3.4 1.1L2.6 1.1C1.7 1.1 .98 1.8 .98 2.7L.98 7.3C.98 8.2 1.7 8.9 2.6 8.9L3.2 8.9C4.1 8.9 4.82 8.2 4.82 7.3L4.82 2.7C4.82 1.8 4.1 1.1 3.2 1.1L2.4 1.1"/><path pathLength="1" transform="translate(-6.8 0)" d="M18.22 1.95C18.1 1.5 17.6 1.2 17 1.2L15.6 1.2C14.9 1.2 14.37 1.7 14.37 2.4L14.37 3.8C14.37 4.5 14.9 5 15.6 5L17 5C17.7 5 18.22 5.5 18.22 6.2L18.22 7.6C18.22 8.3 17.7 8.8 17 8.8L15.6 8.8C14.9 8.8 14.37 8.3 14.37 7.6L14.37 6.4"/><path pathLength="1" d="M18.22 1.95C18.1 1.5 17.6 1.2 17 1.2L15.6 1.2C14.9 1.2 14.37 1.7 14.37 2.4L14.37 3.8C14.37 4.5 14.9 5 15.6 5L17 5C17.7 5 18.22 5.5 18.22 6.2L18.22 7.6C18.22 8.3 17.7 8.8 17 8.8L15.6 8.8C14.9 8.8 14.37 8.3 14.37 7.6L14.37 6.4"/></mask>
+        <g mask="url(#pen)"><use href="img/logo.svg#mark"/></g>
+      </svg>
+    </div>
+    <div class="scene-copy">
+      <h1>One stop for paint, painters and&nbsp;supplies.</h1>
+      <a class="btn btn-plain" href="#quote">Request a quote</a>
+    </div>
+  </div>
+  <div class="scene scene-in" id="inside">
+    <div class="scene-box">
+      <div class="pic" data-pic="inside">
+        <picture><source media="(max-width: 760px)" srcset="img/inside-m.webp?v=38e977a3"><img src="img/inside.webp?v=38e977a3" width="2400" height="3196" alt="A haveli room with scalloped arches, wooden shutters, a carved chair and a striped stone floor" loading="lazy"></picture>
+      </div>
+      <span class="scene-shade" aria-hidden="true"></span>
+      <button class="turn turn-back" type="button" data-turn="-1" aria-label="Previous room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12l7.5 7.5"/></svg></button>
+      <button class="turn turn-on" type="button" data-turn="1" aria-label="Next room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
+      <p class="photo-name" role="status"></p>
+    </div>
+    <div class="scene-copy">
+      <h2>Inside too. Try a colour on your&nbsp;walls.</h2>
+      <a class="btn btn-plain" href="service.html?s=interior">See interior paints</a>
+    </div>
+  </div>
+  <div class="tray" id="tray" role="group" aria-label="Paint the photo">
+    <div class="side" id="side" role="group" aria-label="Which photo"><button type="button" data-go="outside" aria-pressed="true">Outside</button><button type="button" data-go="inside" aria-pressed="false">Inside</button></div>
+    <p class="tray-line"><strong id="colourName">Chilli</strong> <span id="trayHint">Tap a dot to paint</span></p>
+    <div class="swatches"><button class="mix-btn" id="mixBtn" type="button" aria-expanded="false" aria-controls="mixer"><i aria-hidden="true"></i>Mix <span>your own</span></button><div class="chips" id="chips" role="radiogroup" aria-label="Colour"></div></div>
+    <div class="parts" id="parts"></div>
+    <div class="mixer" id="mixer" role="group" aria-label="Mix your own colour" hidden>
+      <div class="wheel" id="wheel"><span class="wheel-dark" aria-hidden="true"></span><button class="drop" id="drop" type="button" role="slider" aria-label="Colour. Left and right change the hue, up and down change the strength" aria-valuemin="0" aria-valuemax="359"></button></div>
+      <div class="mix-side">
+        <p class="mix-name"><strong id="mixName"></strong><span id="mixWall"></span></p>
+        <label class="mix-light"><span>Dark to light</span><input id="mixLight" type="range" min="14" max="100" step="1"></label>
+        <div class="mix-end"><label class="mix-code"><span class="sr">Colour code</span><input id="mixCode" maxlength="7" spellcheck="false" autocomplete="off" autocapitalize="characters"></label><button class="btn btn-plain" id="mixDone" type="button">Done</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2 class="display about-say" data-fill>Choosing paint, buying it and finding someone to put it on are usually three separate errands. <span>We made them one.</span></h2>
+  <dl class="about-rows">
+    <div><dt>The product</dt><dd>Interior and exterior paint, primer, putty and wood or metal finishes, matched to the surface they are going on.</dd></div>
+    <div><dt>The people</dt><dd>Painters for a single room, a full exterior or a site with several floors.</dd></div>
+    <div><dt>The plan</dt><dd>Help with colour, quantity and the order of work, so you buy what the walls need.</dd></div>
+  </dl>
+</section>
+
+<section class="layers" id="layers" aria-label="What goes into a paint job">
+  <div class="ly-stage">
+    <div class="ly-wall" id="lyWall" aria-hidden="true"><span class="lay lay-0"></span><span class="lay lay-1"></span><span class="lay lay-2"></span><span class="lay lay-3"></span><span class="lay lay-4"></span></div>
+    <div class="ly-copy">
+      <h2 class="display">Most of a paint job is under the paint</h2>
+      <ol class="ly-steps" id="lySteps">
+        <li class="is-on"><span class="lay lay-0" aria-hidden="true"></span><h3>Bare wall</h3><p>Loose paint, cracks and damp get dealt with here. Paint over them and they come back.</p></li>
+        <li><span class="lay lay-1" aria-hidden="true"></span><h3>Putty</h3><p>Fills dents and hairline cracks, then gets sanded so the wall looks flat in side light.</p></li>
+        <li><span class="lay lay-2" aria-hidden="true"></span><h3>Primer</h3><p>Seals the surface. The colour grips better and less of it soaks in.</p></li>
+        <li><span class="lay lay-3" aria-hidden="true"></span><h3>First coat</h3><p>Puts the colour down. It dries patchy, and that is normal.</p></li>
+        <li><span class="lay lay-4" aria-hidden="true"></span><h3>Finish coat</h3><p>Evens out the colour and sets the sheen, from flat matt to something you can wipe clean.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="sv-pin">
+    <h2 class="display sv-title">What we can take on</h2>
+    <div class="sv-track" id="svTrack" tabindex="0" role="group" aria-label="Services, scrolls sideways">
+      <article class="sv-card sv-wide" data-s="interior"><img src="img/sv-interior-m.webp?v=38e977a3" alt="" loading="lazy"><div><h3>Interior painting</h3><p>One room or the whole place, with furniture moved and covered.</p><a class="sv-go" href="service.html?s=interior">See interior paints</a></div></article>
+      <article class="sv-card" data-s="exterior"><img src="img/sv-exterior-m.webp?v=38e977a3" alt="" loading="lazy"><div><h3>Exterior painting</h3><p>Weatherproof coats for walls that take sun and monsoon every year.</p><a class="sv-go" href="service.html?s=exterior">See exterior paints</a></div></article>
+      <article class="sv-card" data-s="waterproofing"><img src="img/sv-waterproofing-m.webp?v=38e977a3" alt="" loading="lazy"><div><h3>Waterproofing</h3><p>Terraces, bathrooms and outside walls, sealed before they are painted.</p><a class="sv-go" href="service.html?s=waterproofing">See waterproofing products</a></div></article>
+      <article class="sv-card sv-wide" data-s="wood-metal"><img src="img/sv-wood-metal-m.webp?v=38e977a3" alt="" loading="lazy"><div><h3>Wood and metal finishes</h3><p>Doors, windows, grilles and gates, sanded back and coated.</p><a class="sv-go" href="service.html?s=wood-metal">See wood finishes</a></div></article>
+      <article class="sv-card" data-s="paint"><img src="img/sv-paint-m.webp?v=38e977a3" alt="" loading="lazy"><div><h3>Paint supply</h3><p>Interior, exterior, wood finish and waterproofing products.</p><a class="sv-go" href="service.html?s=paint">See all products</a></div></article>
+      <article class="sv-card" data-s="tools"><img src="img/sv-tools-m.webp?v=38e977a3" alt="" loading="lazy"><div><h3>Tools and sundries</h3><p>Brushes, rollers, trays, tape and sandpaper to go with it.</p><a class="sv-go" href="service.html?s=tools">See tools</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="who" id="who">
+  <h2 class="display who-title">Pick the door that fits</h2>
+  <div class="who-list">
+    <article class="who-row">
+      <h3 class="display">Homes</h3>
+      <img src="img/who-home.webp?v=38e977a3" alt="" loading="lazy">
+      <p>You want the place painted and would rather not manage it. Tell us the rooms and we handle paint and painters together.</p>
+      <button class="btn btn-ink" type="button" data-segment="home">Paint my home</button>
+    </article>
+    <article class="who-row">
+      <h3 class="display">Business</h3>
+      <img src="img/who-business.webp?v=38e977a3" alt="" loading="lazy">
+      <p>Builders, offices, shops, housing societies and contractors. Bulk supply, site work and repeat maintenance on one account.</p>
+      <button class="btn btn-ink" type="button" data-segment="business">Quote my project</button>
+    </article>
+    <article class="who-row">
+      <h3 class="display">Direct</h3>
+      <img src="img/who-direct.webp?v=38e977a3" alt="" loading="lazy">
+      <p>You are painting it yourself. Order paint and tools from us and have them sent to your door.</p>
+      <button class="btn btn-ink" type="button" data-segment="direct">Send me paint</button>
+    </article>
+  </div>
+</section>
+
+<section class="calc" id="calculator">
+  <div class="calc-top">
+  <h2 class="display">How much paint do you need?</h2>
+  <div class="calc-live">
+    <div class="tins" id="tins" aria-hidden="true"><canvas></canvas></div>
+    <p class="calc-num" aria-live="polite"><span class="display" id="litres">0</span> litres</p>
+  </div>
+  <div class="calc-form">
+    <div class="seg" role="radiogroup" aria-label="Units">
+      <label><input type="radio" name="unit" value="ft" checked><span>Feet</span></label>
+      <label><input type="radio" name="unit" value="m"><span>Metres</span></label>
+    </div>
+    <div class="sliders">
+      <label>Room length <output id="oL"></output><input type="range" id="rL"></label>
+      <label>Room width <output id="oW"></output><input type="range" id="rW"></label>
+      <label>Wall height <output id="oH"></output><input type="range" id="rH"></label>
+    </div>
+    <div class="steppers" id="steppers"></div>
+    <label class="check"><input type="checkbox" id="ceiling"><span>Paint the ceiling too</span></label>
+  </div>
+  </div>
+  <div class="calc-out">
+    <p class="calc-mix" id="mix"></p>
+    <fieldset class="cost" id="cost">
+      <legend>Approximate cost, labour and material together</legend>
+      <div id="costRows"></div>
+      <p class="cost-split" id="costSplit" aria-live="polite"></p>
+    </fieldset>
+    <button class="btn btn-paint" type="button" id="useEstimate">Add this to my quote</button>
+    <p class="calc-note">Paint is worked out at 10 square metres (about 108 sq ft) per litre for each coat on a smooth wall. Rough walls take more, and pack sizes vary by brand.</p>
+    <p class="calc-note" id="costNote">Cost is a guide, not a quote. It starts from rates one company in Indore publishes for two coats, and we count each coat more or less as a quarter of the price. City, GST and the state of your walls change it.</p>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="quote-plate">
+    <div class="quote-side">
+      <h2 class="display">Tell us about the job</h2>
+      <p>Three short steps. We use your answers to prepare a quote and get in touch.</p>
+      <div class="job" aria-live="polite">
+        <h3>From your visit</h3>
+        <ul id="jobList"></ul>
+      </div>
+    </div>
+
+    <form class="lead" id="lead" novalidate>
+      <p class="lead-progress" id="progress" aria-live="polite">Step 1 of 3</p>
+      <div class="lead-bar" aria-hidden="true"><i id="bar"></i></div>
+      <p class="notice" id="notOpen" hidden>We are still setting up our inbox, so this form cannot be sent yet. Please come back soon.</p>
+
+      <fieldset class="step" data-step="1">
+        <legend>Who is the paint for?</legend>
+        <div class="options options-big">
+          <label><input type="radio" name="segment" value="home"><span><b>My home</b>Painted for me</span></label>
+          <label><input type="radio" name="segment" value="business"><span><b>My business or project</b>Supply, site work or both</span></label>
+          <label><input type="radio" name="segment" value="direct"><span><b>Just the paint</b>Delivered, I will do the rest</span></label>
+        </div>
+        <p class="err" id="err-segment" role="alert"></p>
+      </fieldset>
+
+      <fieldset class="step" data-step="2" hidden>
+        <legend>What do you need?</legend>
+        <div class="options" id="needs"></div>
+        <p class="err" id="err-needs" role="alert"></p>
+        <div class="pair">
+          <label class="field">Size of the job
+            <select name="size" id="size"></select></label>
+          <label class="field">When
+            <select name="when">
+              <option>Just planning</option><option>This week</option><option>This month</option><option>In the next 3 months</option>
+            </select></label>
+        </div>
+        <label class="field">Anything else <small>Optional</small>
+          <textarea name="message" rows="3" maxlength="1000"></textarea></label>
+      </fieldset>
+
+      <fieldset class="step" data-step="3" hidden>
+        <legend>Where do we send the quote?</legend>
+        <label class="field">Your name
+          <input name="name" autocomplete="name" maxlength="80" aria-describedby="err-name"></label>
+        <p class="err" id="err-name" role="alert"></p>
+        <label class="field" id="companyField" hidden>Company <small>Optional</small>
+          <input name="company" autocomplete="organization" maxlength="120"></label>
+        <div class="pair">
+          <div><label class="field">Mobile number
+            <input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" aria-describedby="err-phone"></label>
+            <p class="err" id="err-phone" role="alert"></p></div>
+          <div><label class="field">City or area
+            <input name="city" autocomplete="address-level2" maxlength="80" aria-describedby="err-city"></label>
+            <p class="err" id="err-city" role="alert"></p></div>
+        </div>
+        <label class="field">Email <small>Optional</small>
+          <input name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="err-email"></label>
+        <p class="err" id="err-email" role="alert"></p>
+        <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" name="consent" aria-describedby="err-consent"><span>OSS may contact me about this request. <a href="privacy.html">How we use your details</a></span></label>
+        <p class="err" id="err-consent" role="alert"></p>
+      </fieldset>
+
+      <p class="notice notice-bad" id="sendError" role="alert" hidden></p>
+      <div class="lead-actions">
+        <button class="btn btn-line" type="button" id="back" hidden>Back</button>
+        <button class="btn btn-ink" type="submit" id="next">Next</button>
+      </div>
+    </form>
+
+    <div class="done" id="done" tabindex="-1" hidden>
+      <span class="done-swatch" aria-hidden="true"></span>
+      <h3 class="display">Got it. Thank you.</h3>
+      <p id="doneText"></p>
+      <button class="btn btn-line" type="button" id="again">Send another request</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <svg class="foot-mark" viewBox="0 0 19.2 10" aria-hidden="true"><use href="img/logo.svg#mark"/></svg>
+  <p>One stop solution for paint, painters and supplies.</p>
+  <nav aria-label="Footer"><a href="#services">Services</a><a href="#calculator">Paint calculator</a><a href="#quote">Request a quote</a><a href="privacy.html">Privacy</a></nav>
+</footer>
+
+<noscript><p class="noscript">This page needs JavaScript to send a quote request.</p></noscript>
+
+<script src="config.js?v=38e977a3" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="js/app.js?v=38e977a3" type="module"></script>
+<script src="js/motion.js?v=38e977a3" type="module"></script>
 </body>
 </html>

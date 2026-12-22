@@ -1,7 +1,7 @@
 // The photographs a visitor can paint: five houses and five rooms. Each paintable part is one image:
 // the wall's own light and shadow in grey, its outline in the alpha channel.
 // The chosen colour is multiplied with that grey, so shadows stay where the photo has them.
-import { HOUSES, PARTS, SETS, emit, on, onShow, paintPart, showPhoto, state } from './state.js?v=bd5cad07';
+import { HOUSES, PARTS, SETS, emit, on, onShow, paintPart, showPhoto, state } from './state.js?v=a7133ee7';
 
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = matchMedia('(max-width: 760px)').matches ? '-m' : '';
@@ -71,9 +71,9 @@ function travel(id, pic, [ox, oy]) {
 }
 
 export function startScenes() {
-  // Once the title is written its pen mask does nothing, and Safari would redraw it with every frame of paint.
+  // Once the logo is drawn its pen masks do nothing, and Safari would redraw them with every frame of paint.
   const mark = document.querySelector('.hero-mark');
-  if (mark?.getAnimations) Promise.all(mark.getAnimations({ subtree: true }).map(a => a.finished)).then(() => mark.querySelector('g').removeAttribute('mask'), () => {});
+  if (mark?.getAnimations) Promise.all(mark.getAnimations({ subtree: true }).map(a => a.finished)).then(() => mark.querySelectorAll('g').forEach(g => g.removeAttribute('mask')), () => {});
 
   const pics = new Map([...document.querySelectorAll('[data-pic]')].map(el => [el.dataset.pic, el]));
   const picOf = p => pics.get(p.photo);

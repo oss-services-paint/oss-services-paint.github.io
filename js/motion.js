@@ -4,7 +4,10 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const { gsap, ScrollTrigger, Lenis } = window;
 const hero = $('.hero'), nav = $('#nav');
 
-const onScroll = () => nav.classList.toggle('is-solid', scrollY > hero.offsetHeight - innerHeight + 24);
+const onScroll = () => {
+  nav.classList.toggle('is-solid', scrollY > hero.offsetHeight - innerHeight + 24);
+  nav.classList.toggle('is-title', scrollY < innerHeight * .4);
+};
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 

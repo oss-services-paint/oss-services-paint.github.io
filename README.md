@@ -8,7 +8,8 @@ Website for OSS, a one stop solution for paint, painters and supplies. Plain HTM
 - `js/market.js`: reads prices, from the Google Sheet when it is connected and from `js/prices.js` until then
 - `js/products.js`: the product lists
 - `js/cart.js`, `js/lead.js`: the cart and sending leads
-- `img/logo.svg`: the OSS logo. On the home page a pen path in `index.html` writes it out
+- `img/logo.svg`, `img/logo-white.svg`: the OSS logo for light and dark backgrounds. The pages draw it from the `#oss` symbol at the top of their HTML, so change it there too. The home page title in `index.html` is written out by a pen path
+- `img/icon.svg`, `img/icon-180.png`: the browser and home screen icon, a simpler house that reads when tiny
 - `js/state.js`, `js/scenes.js`: colours, the five houses, and painting the walls in the hero photos
 - `js/mixer.js`: the colour mixer
 - `js/app.js`: colour picker, calculator and quote form

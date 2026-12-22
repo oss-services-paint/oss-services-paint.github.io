@@ -3,7 +3,7 @@
    Photo credits are in README.md. */
 :root{
   --plaster:#F1F3F0; --white:#FFFFFF; --ink:#12201F; --soft:#4A5856; --rule:#CBD2CE;
-  --paint:#CB3F26; --on-paint:#FFFFFF; --back:#0F4A4F; --back-2:#1C6E70;
+  --brand:#07194A; --paint:#CB3F26; --on-paint:#FFFFFF; --back:#0F4A4F; --back-2:#1C6E70;
   --pad:clamp(18px,4.4vw,72px); --inset:clamp(8px,1vw,16px); --side:clamp(268px,23vw,336px); --r:22px; --r-s:8px;
   --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
   --sans:"Hanken Grotesk",system-ui,sans-serif;
@@ -34,13 +34,15 @@ main [tabindex="-1"]:focus{outline:none}
 
 /* nav */
 .nav{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;gap:clamp(14px,2.2vw,32px);padding:calc(var(--inset) + 12px) calc(var(--inset) + clamp(14px,2.2vw,34px)) 12px;color:#fff;transition:background-color .3s,color .3s,padding .3s var(--ease)}
-.nav-mark{margin-right:auto;padding:8px 0;display:flex;align-items:center;gap:10px;text-decoration:none;font-size:16px;font-weight:600;line-height:1.1;white-space:nowrap}
-.nav-mark svg{height:28px;aspect-ratio:1.92;fill:currentColor}
+.sprite{position:absolute}
+.nav-mark{margin-right:auto;padding:0;display:flex;align-items:center;gap:10px;text-decoration:none;font-size:16px;font-weight:600;line-height:1.1;white-space:nowrap}
+.nav-mark svg{height:48px;aspect-ratio:1.43;fill:currentColor}
 .nav-links{display:flex;gap:clamp(14px,2vw,30px)}
 .nav-links a{text-decoration:none;font-weight:500;font-size:16px;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 80%/0 2px no-repeat;transition:background-size .35s var(--ease)}
 .nav-links a:hover{background-size:100% 2px}
 .nav-menu{display:none;min-height:44px;padding:0 4px;background:none;border:0;font-weight:600}
 .nav.is-solid{background:var(--plaster);color:var(--ink);padding-block:10px;border-bottom:1px solid var(--rule)}
+.nav.is-solid .nav-mark,.foot-mark{color:var(--brand)}
 .nav:not(.is-solid) :focus-visible{outline-color:#fff;box-shadow:0 0 0 3px var(--ink)}
 .nav-cta{min-height:44px}.nav-cta span{white-space:pre}
 .nav-back{padding:10px 0;font-weight:500;text-underline-offset:5px}
@@ -84,11 +86,12 @@ body.is-locked .nav-cta{visibility:hidden}
 .hero-mark{position:absolute;left:clamp(16px,2.4cqw,38px);top:78px;width:max(140px,min(40cqw,(100cqh - var(--w)*.365 - 92px)*1.92));aspect-ratio:1.92;fill:#fff;pointer-events:none;transition:opacity .35s,transform .5s var(--ease)}
 /* the title gives its space to the house once the visitor starts looking at others */
 .is-moved .hero-mark{opacity:0;transform:translateY(-24px)}
-/* the title is written letter by letter when the page opens: a pen moves through a mask over the logo */
-.hero-mark path{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1.2;animation:write .95s cubic-bezier(.45,.1,.35,1) .45s backwards}
-.hero-mark path:nth-child(2){animation-delay:1.3s}.hero-mark path:nth-child(3){animation-delay:2.15s}
+/* the title is written when the page opens: a pen moves through a mask over the letters, then a brush lays the colour under them */
+.hero-mark mask path{fill:none;stroke:#fff;stroke-width:45;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1.2;animation:write .75s cubic-bezier(.45,.1,.35,1) .45s backwards}
+.hero-mark mask path:nth-child(2){animation-delay:1.05s}.hero-mark mask path:nth-child(3){animation-delay:1.65s}
+.hero-mark mask path:nth-child(4){stroke-width:100;stroke-linecap:butt;animation-duration:.9s;animation-delay:2.2s}
 @keyframes write{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
-@media (prefers-reduced-motion:reduce){.hero-mark path{animation:none}}
+@media (prefers-reduced-motion:reduce){.hero-mark mask path{animation:none}}
 .scene-copy{position:absolute;top:var(--inset);right:var(--inset);bottom:var(--inset);width:var(--side);padding:88px 24px 24px;border-radius:0 var(--r) var(--r) 0;background:#0B181C;display:grid;gap:18px;align-content:start;justify-items:start}
 .scene-copy h1,.scene-copy h2{font:500 clamp(20px,1.7vw,25px)/1.24 var(--sans);letter-spacing:-.012em;text-wrap:balance}
 .hero :focus-visible{outline-color:#fff;box-shadow:0 0 0 3px var(--ink)}
@@ -343,7 +346,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:32px;border-radius:5px;bac
 @keyframes roll{from{transform:scaleX(0)}}
 
 .foot{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:18px 44px;padding:clamp(34px,6vh,70px) var(--pad) 34px}
-.foot-mark{height:clamp(56px,7vw,100px);aspect-ratio:1.92;fill:currentColor}
+.foot-mark{height:clamp(92px,10vw,140px);aspect-ratio:1.43;fill:currentColor}
 .foot nav{display:flex;flex-wrap:wrap;gap:0 24px}
 .foot a{padding:10px 0;text-underline-offset:4px}
 .noscript{position:fixed;inset:auto 0 0;z-index:99;background:#FFF1CC;padding:14px}
@@ -467,7 +470,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:32px;border-radius:5px;bac
 }
 @media (max-width:360px),(max-height:700px) and (max-width:600px){
 }
-@media (max-width:600px){.nav-mark{gap:8px;font-size:13px}.nav-mark span{width:min-content;white-space:pre-line;min-width:54px}}
+@media (max-width:600px){.nav-mark{gap:8px;font-size:13px}.nav-mark svg{height:44px}.nav-mark span{width:min-content;white-space:pre-line;min-width:54px}}
 @media (max-width:380px){.nav-cta{text-transform:capitalize}.nav-cta span{display:none}}
 @media (max-width:350px){.mix-code{display:none}.mix-end .btn{flex:1}}
 @media (max-width:360px){.nav-cta{padding-inline:11px;font-size:15px}.side button{padding-inline:13px}.parts{gap:0 13px}}

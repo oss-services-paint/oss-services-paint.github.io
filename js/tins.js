@@ -1,7 +1,7 @@
 // The buckets beside the calculator. Each one is a rendered photo in two parts: the bucket itself,
 // and how light falls on the paint, which is multiplied by the chosen colour. Buckets stay on
 // screen while the amount changes; only the ones that come or go move.
-import { on, state } from './state.js?v=a51f90b7';
+import { on, state } from './state.js?v=bd5cad07';
 
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const box = document.querySelector('#tins'), cv = box.querySelector('canvas'), cx = cv.getContext('2d');

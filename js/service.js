@@ -1,8 +1,9 @@
 // One page for all six services: service.html?s=interior
-import { savedColour, setColour } from './state.js?v=004a7ddf';
-import { SERVICES, watchPrices } from './market.js?v=004a7ddf';
-import { shelf } from './products.js?v=004a7ddf';
-import './cart.js?v=004a7ddf';
+import { savedColour, setColour } from './state.js?v=506c4269';
+import { SERVICES, watchPrices } from './market.js?v=506c4269';
+import { shelf } from './products.js?v=506c4269';
+import { whatsApp } from './contact.js?v=506c4269';
+import { cartText } from './cart.js?v=506c4269';
 
 const $ = s => document.querySelector(s);
 const slug = new URLSearchParams(location.search).get('s'), svc = Object.hasOwn(SERVICES, slug) ? SERVICES[slug] : null;
@@ -24,3 +25,5 @@ if (svc) {
   $('#line').textContent = 'Pick one of our services below.';
   $('#products').hidden = $('#photo').hidden = $('#ask').hidden = true;
 }
+
+whatsApp(() => [`Service: ${document.querySelector('#title').textContent}`, cartText() && `Cart:\n${cartText()}`]);

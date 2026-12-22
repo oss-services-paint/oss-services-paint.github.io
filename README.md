@@ -51,3 +51,7 @@ Photos are from Unsplash, under the [Unsplash License](https://unsplash.com/lice
 - Putty: https://unsplash.com/photos/JH7bA8YaDD4
 - Primer: https://unsplash.com/photos/tCm7ZKIt-yE
 - Paint coat: https://unsplash.com/photos/hQ3WZnY3yZ0
+
+## Phone and WhatsApp number
+
+The public number is written in `index.html` and `service.html`, in the `tel:` and `wa.me` links and the text beside them. To change it, search both files for `92749`. `js/contact.js` only fills in the WhatsApp message.

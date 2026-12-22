@@ -1,12 +1,13 @@
 // Works without the motion libraries: painting, colours, menu, calculator, quote form.
-import { COLOURS, PARTS, on, onShow, paintPart, resetPhoto, savedColour, setColour, state } from './state.js?v=004a7ddf';
-import { guide, watchPrices } from './market.js?v=004a7ddf';
-import { money } from './money.js?v=004a7ddf';
-import { nudge, showTins } from './tins.js?v=004a7ddf';
-import { endpoint, newId, phoneOk, phoneText, send, source } from './lead.js?v=004a7ddf';
-import { startScenes } from './scenes.js?v=004a7ddf';
-import { startMixer } from './mixer.js?v=004a7ddf';
-import { adopt, cartText, items, open as openCart, totalText } from './cart.js?v=004a7ddf';
+import { COLOURS, PARTS, on, onShow, paintPart, resetPhoto, savedColour, setColour, state } from './state.js?v=506c4269';
+import { guide, watchPrices } from './market.js?v=506c4269';
+import { whatsApp } from './contact.js?v=506c4269';
+import { money } from './money.js?v=506c4269';
+import { nudge, showTins } from './tins.js?v=506c4269';
+import { endpoint, newId, phoneOk, phoneText, send, source } from './lead.js?v=506c4269';
+import { startScenes } from './scenes.js?v=506c4269';
+import { startMixer } from './mixer.js?v=506c4269';
+import { adopt, cartText, items, open as openCart, totalText } from './cart.js?v=506c4269';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -215,6 +216,11 @@ function drawJob() {
   if (!painted.length && !state.estimate && !n) row('Paint the house, use the calculator or fill your cart and it shows up here.');
 }
 on('cart', drawJob);
+whatsApp(() => [
+  state.estimate && `Estimate: ${state.estimate.text}`,
+  chosen().length && `Colours: ${chosen().map(([id, c]) => `${c.name} (${place(part(id))})`).join(', ')}`,
+  items().length && `Cart:\n${cartText()}`,
+]);
 
 /* ------------------------------------------------------------------- form */
 const NEEDS = {

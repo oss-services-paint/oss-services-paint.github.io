@@ -1,6 +1,6 @@
 // Turns price rows into the product lists, and keeps them in step with the sheet.
-import { GUIDE, PHOTOS, PRICES } from './prices.js?v=004a7ddf';
-import { endpoint } from './lead.js?v=004a7ddf';
+import { GUIDE, PHOTOS, PRICES } from './prices.js?v=506c4269';
+import { endpoint } from './lead.js?v=506c4269';
 
 // What each service page shows. `group` is the list of products on it; Paint supply has none, so it shows all four with tabs.
 export const SERVICES = {

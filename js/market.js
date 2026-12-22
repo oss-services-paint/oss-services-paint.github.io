@@ -1,6 +1,6 @@
 // Turns price rows into the product lists, and keeps them in step with the sheet.
-import { GUIDE, PRICES } from './prices.js?v=af20ed23';
-import { endpoint } from './lead.js?v=af20ed23';
+import { GUIDE, PHOTOS, PRICES } from './prices.js?v=a51f90b7';
+import { endpoint } from './lead.js?v=a51f90b7';
 
 // What each service page shows. `group` is the list of products on it; Paint supply has none, so it shows all four with tabs.
 export const SERVICES = {
@@ -24,6 +24,7 @@ export const GROUPS = {
 const text = (v, max) => String(v ?? '').trim().slice(0, max);
 const slugOf = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const price = v => { const n = typeof v === 'number' ? v : parseFloat(String(v ?? '').replace(/[₹,\s]/g, '')); return Number.isFinite(n) && n > 0 && n < 1e8 ? n : null; };
+const photoLink = v => (/^https:/i.test(link(v)) ? link(v) : '');
 const link = v => { try { const u = new URL(v); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch { return ''; } };
 
 // A row somebody is halfway through typing is left out instead of breaking the page,
@@ -36,6 +37,7 @@ function read(rows) {
     const lo = price(r[5]), top = price(r[6]), id = slugOf(`${by} ${name} ${size}`);
     if (!group || !name || !by || !lo || out.some(x => x.id === id)) return;
     out.push({ id, group, by, name, details, size, gst: text(r[7], 40), url: link(r[8]), checked: text(r[9], 20),
+      photo: photoLink(r[10]) || PHOTOS[`${name}, ${size}`] || PHOTOS[name] || '',
       litres: +(/^([\d.]+)\s*l(itres?)?$/i.exec(size)?.[1] || 0), rate: [lo, top > lo ? top : lo] });
   });
   return out;

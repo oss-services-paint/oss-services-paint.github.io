@@ -31,9 +31,16 @@ Edit the `Prices` tab. The website picks up the change the next time a page is o
 - **Service**: pick one from the list. The website shows the four product groups (`Interior paint products`, `Exterior paint products`, `Wood finish products`, `Waterproofing products`) and `Tools and sundries`. Rows for a painting service, such as `Interior painting`, stay in the sheet for your own reference and are not shown.
 - **Size**: the pack size, such as `20 L`.
 - **Lowest price** and **Highest price**: numbers in rupees. Fill in only the lowest price unless the product has a price range.
+- **Image link**: the web address of the product photo, starting with `https://`. Paste a new one to change the photo on the website. To copy an address, right-click a photo on the seller's page and choose **Copy image address**. Leave it empty for the photo that comes with the website, if there is one.
 - **Show on website**: `Yes` or `No`. `No` hides the row without deleting it.
 
 To add a row, type in the next empty row and set the last column to `Yes`. A row without a company, an item name or a lowest price stays off the website until it is complete. To add your own OSS price, use `OSS` as the company and leave the link empty.
+
+## Adding the Image link column to a sheet made earlier
+
+1. Open **Extensions > Apps Script** and replace everything there with the new [`Code.gs`](Code.gs). Save.
+2. Choose `addImageLinks` in the function list and press **Run**. The column appears at the end of the `Prices` tab with the known photos filled in. Nothing else in the sheet changes.
+3. Choose **Deploy > Manage deployments > Edit > New version > Deploy**. The web address stays the same.
 
 ## Using the sheet
 

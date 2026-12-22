@@ -1,9 +1,16 @@
 // The product list. The paint supply page shows all four paint groups with tabs, and every other
 // page shows only its own products.
-import { on } from './state.js?v=af20ed23';
-import { GROUPS, table } from './market.js?v=af20ed23';
-import { num } from './money.js?v=af20ed23';
-import { add, items, refresh, remove } from './cart.js?v=af20ed23';
+import { on } from './state.js?v=a51f90b7';
+import { GROUPS, table } from './market.js?v=a51f90b7';
+import { num } from './money.js?v=a51f90b7';
+import { add, items, refresh, remove } from './cart.js?v=a51f90b7';
+
+// Shopify can send a smaller copy, which saves phones most of the download.
+function small(src) {
+  const u = new URL(src);
+  if (u.hostname === 'cdn.shopify.com') u.searchParams.set('width', 360);
+  return u.href;
+}
 
 export function shelf(root, only) {
   root.innerHTML = '<div class="shelf-pic"><img alt="" loading="lazy"></div><div class="shelf-main"><fieldset class="shelf-tabs"><legend class="sr">Product type</legend><div class="options"></div></fieldset><ul class="shelf-list"></ul><p class="cmp-none" hidden>No products listed here right now. <a href="./#quote">Ask us for a quote</a> and tell us what you need.</p><p class="cmp-status" role="status"></p></div>';
@@ -32,7 +39,7 @@ export function shelf(root, only) {
     ul.textContent = ''; $('.cmp-none').hidden = by.size > 0;
     by.forEach((rows, k) => {
       const li = document.createElement('li'), many = rows.length > 1;
-      li.innerHTML = '<div class="shelf-name"><h3></h3><p></p><p class="shelf-by"></p></div><div class="shelf-size"></div><div class="shelf-price"><strong></strong><small></small></div><button class="btn btn-ink" type="button"></button>';
+      li.innerHTML = '<div class="shelf-photo"><img alt="" width="120" height="120" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="shelf-name"><h3></h3><p></p><p class="shelf-by"></p></div><div class="shelf-size"></div><div class="shelf-price"><strong></strong><small></small></div><button class="btn btn-ink" type="button"></button>';
       const q = s => li.querySelector(s), now = () => rows.find(r => r.id === sizes[k]) || rows.find(inCart) || rows[group === 'wood' || group === 'tools' ? 0 : rows.length - 1];
       q('h3').textContent = rows[0].name; q('.shelf-name p').textContent = rows[0].details;
       if (many) {
@@ -46,7 +53,15 @@ export function shelf(root, only) {
         if (inCart(r)) remove(key(r)); else add(item(r));
         $('.cmp-status').textContent = `${r.name}, ${r.size} ${inCart(r) ? 'is in your cart' : 'removed from your cart'}.`;
       });
+      const shot = q('.shelf-photo img');
+      // a link that stops working leaves the row without a photo, not with a broken one
+      shot.addEventListener('error', () => { q('.shelf-photo').classList.add('is-empty'); });
       const draw = () => {
+        const src = now().photo && small(now().photo);
+        if (shot.getAttribute('src') !== src) {
+          q('.shelf-photo').classList.toggle('is-empty', !src);
+          if (src) shot.src = src; else shot.removeAttribute('src');
+        }
         const r = now(), has = inCart(r), by = q('.shelf-by'); by.textContent = '';
         if (r.url) { const a = document.createElement('a'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener nofollow'; a.textContent = r.by; a.setAttribute('aria-label', `${r.by}, opens in a new tab`); by.append('Sold by ', a); } else by.append(`Sold by ${r.by}`);
         by.append([r.gst && `. ${r.gst}`, r.checked && `. Read ${r.checked}`].filter(Boolean).join('') + '.');

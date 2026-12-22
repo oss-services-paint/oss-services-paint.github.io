@@ -6,7 +6,7 @@ so every script, style sheet and photo address carries the same version, made fr
 import glob, hashlib, re
 
 CODE = ['index.html', 'service.html', 'style.css', 'config.js', *sorted(glob.glob('js/*.js'))]
-MARK = re.compile(r'\?v=[0-9a-f]{8}')
+MARK = re.compile(r'\?v=[0-9a-f]{8}(?![0-9a-f])')   # eight exactly: longer ones belong to other sites' addresses
 text = {f: MARK.sub('', open(f, encoding='utf-8').read()) for f in CODE}
 
 h = hashlib.sha256()

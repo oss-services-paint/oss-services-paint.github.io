@@ -48,6 +48,43 @@ export const PRICES = [
   item(TS, 'HomeRun', 'Putty blade', 'Filling and scraping', '6 inch', 9, NS, HR),
 ];
 
+// Product photos on the sellers' own sites, used until the sheet's Image link column has one.
+// The key is the item name, or the item name and size when each size looks different.
+export const PHOTOS = {
+  "Asian Paints Tractor Sparc": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/2_5996f975-7976-4e2e-b565-4f19134573ba.webp",
+  "Asian Paints Tractor Emulsion": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at12.07.25.webp",
+  "Asian Paints Apcolite Premium": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-14at11.15.18_de2a9a08-d282-4c6d-90c0-d9ea9e0d4aa8.webp",
+  "Asian Paints Royale Luxury": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at12.14.30.webp",
+  "Nerolac Beauty Little Master": "https://cdn.moglix.com/p/xzfRAqT3kITi3-xxlarge.jpg",
+  "Birla Opus Style Color Smart": "https://cdn.moglix.com/p/Poj3sp4f7KPSF-xxlarge.jpg",
+  "Asian Paints TruCare Interior Primer": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/Group68.webp",
+  "Birla White WallCare Putty": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at17.18.56.webp",
+  "Asian Paints Ace Sparc": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at15.49.54.webp",
+  "Asian Paints Ace": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at15.21.50.webp",
+  "Asian Paints Apex Dust Proof": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at14.57.06.webp",
+  "Asian Paints Apex Ultima": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at15.17.49.webp",
+  "Asian Paints Apex Ultima Protek": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at12.49.56.webp",
+  "Asian Paints WoodTech Melamyne Matt": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at19.21.14.webp",
+  "Asian Paints WoodTech Melamyne Glossy": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at19.20.32.webp",
+  "Asian Paints WoodTech PU Interior Matt": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at19.17.35.webp",
+  "Asian Paints WoodTech PU Exterior Glossy": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at19.12.53.webp",
+  "Asian Paints WoodTech Melamyne Sealer": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at19.18.42.webp",
+  "Asian Paints TruCare Wood Primer": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at17.52.51.webp",
+  "Asian Paints SmartCare Dampblock 2K": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-17at11.24.44.webp",
+  "Asian Paints SmartCare Hydroloc": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-17at10.51.34.webp",
+  "Asian Paints SmartCare Epoxy Triblock": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-17at10.49.46.webp",
+  "Asian Paints SmartCare Crackseal": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-17at12.46.04.webp",
+  "Birla White WallSeal Putty": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at17.39.01.webp",
+  "TruCare interior roller": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/9_inch_interior.webp",
+  "TruCare exterior roller": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/9_inch_exterior.webp",
+  "TruCare brush, 2 inch": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/TruCare_Brush_2_inch_430x_c3f629f6-b82a-4757-b1bd-1c7d74c6a176.webp",
+  "TruCare brush, 4 inch": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/TruCare_Brush_4_inch_430x_95554b54-8238-4746-b895-e7543bda7306.webp",
+  "Roller set with sleeve, handle and tray": "https://nstoolsindia.com/wp-content/uploads/2023/01/71WHsIGW7uS._SY741_.jpg",
+  "Roller tray": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/cso_1As.webp",
+  "Masking tape": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/Group107.webp",
+  "Putty blade": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/1_Putty_Blade_Stainless_Steel_main_image_6_inch.webp",
+};
+
 // What one sq ft of wall costs in two coats, for the calculator.
 // [grade, paint, material lowest, material highest, labour lowest, labour highest]
 // Read on 17 Dec 2026 from the Vishwas Homes rate table, https://vishwaspaints.com/blog/complete-house-painting-costing/

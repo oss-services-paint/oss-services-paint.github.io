@@ -19,6 +19,9 @@ const SERVICES = ['Interior painting', 'Exterior painting', 'Waterproofing', 'Wo
   'Interior paint products', 'Exterior paint products', 'Wood finish products', 'Waterproofing products'];
 const PRICE_COLUMNS = ['Service', 'Company', 'Item', 'Details', 'Size', 'Lowest price', 'Highest price', 'GST', 'Link', 'Checked on', 'Show on website'];
 
+// Added at the end of the Prices tab, so sheets made before it keep their columns where they are.
+const IMAGE_COLUMN = 'Image link';
+
 const GUIDE_SHEET = 'Cost guide';
 const GUIDE_COLUMNS = ['Grade', 'Paint', 'Material lowest', 'Material highest', 'Labour lowest', 'Labour highest', 'Show on website'];
 
@@ -35,6 +38,7 @@ function setup() {
   sheet.getRange(2, 2, rows, 1).setDataValidation(rule);
   if (!sheet.getFilter()) sheet.getRange(1, 1, sheet.getMaxRows(), COLUMNS.length).createFilter();
   setupPrices(book);
+  addImageLinks();
   setupGuide(book);
 }
 
@@ -65,6 +69,29 @@ function setupPrices(book) {
   sheet.getRange(2, 1, FIRST_PRICES.length, wide).setValues(FIRST_PRICES.map(r => r.concat('Yes')));
 }
 
+// Finds the Image link column by its heading. 0 when the tab has none yet.
+function imageColumn(sheet) {
+  return sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(v => String(v).trim().toLowerCase()).indexOf(IMAGE_COLUMN.toLowerCase()) + 1;
+}
+
+// Adds the Image link column and fills in the photos we know. Links somebody typed are never replaced.
+function addImageLinks() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(PRICE_SHEET);
+  let col = imageColumn(sheet);
+  if (!col) {
+    col = sheet.getLastColumn() + 1;
+    if (col > sheet.getMaxColumns()) sheet.insertColumnAfter(sheet.getMaxColumns());
+    // the column can inherit a Yes/No menu or a price format from the one beside it
+    sheet.getRange(1, col, sheet.getMaxRows(), 1).clearDataValidations().setNumberFormat('@');
+    sheet.getRange(1, col).setValue(IMAGE_COLUMN).setFontWeight('bold').setBackground('#12201F').setFontColor('#FFFFFF');
+    sheet.setColumnWidth(col, 320);
+  }
+  const rows = sheet.getLastRow() - 1;
+  if (rows < 1) return;
+  const items = sheet.getRange(2, 3, rows, 3).getValues(), cells = sheet.getRange(2, col, rows, 1), links = cells.getValues();
+  cells.setValues(links.map(([old], i) => [old || FIRST_PHOTOS[`${items[i][0]}, ${items[i][2]}`] || FIRST_PHOTOS[items[i][0]] || '']));
+}
+
 function guide() {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(GUIDE_SHEET);
   if (!sheet || sheet.getLastRow() < 2) return [];
@@ -76,10 +103,10 @@ function guide() {
 function prices() {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(PRICE_SHEET);
   if (!sheet || sheet.getLastRow() < 2) return [];
-  const zone = Session.getScriptTimeZone();
-  return sheet.getRange(2, 1, sheet.getLastRow() - 1, PRICE_COLUMNS.length).getValues()
+  const zone = Session.getScriptTimeZone(), col = imageColumn(sheet);
+  return sheet.getRange(2, 1, sheet.getLastRow() - 1, Math.max(PRICE_COLUMNS.length, col)).getValues()
     .filter(r => r[0] && r[1] && String(r[10]).trim().toLowerCase() === 'yes')
-    .map(r => r.slice(0, 10).map(v => (v instanceof Date ? Utilities.formatDate(v, zone, 'd MMM yyyy') : v)));
+    .map(r => r.slice(0, 10).concat(col ? String(r[col - 1]).trim() : '').map(v => (v instanceof Date ? Utilities.formatDate(v, zone, 'd MMM yyyy') : v)));
 }
 
 function doPost(e) {
@@ -158,6 +185,42 @@ function doGet(e) {
 function reply(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
+
+// Product photos on the sellers' own sites, by item name, or item name and size.
+const FIRST_PHOTOS = {
+  "Asian Paints Tractor Sparc": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/2_5996f975-7976-4e2e-b565-4f19134573ba.webp",
+  "Asian Paints Tractor Emulsion": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at12.07.25.webp",
+  "Asian Paints Apcolite Premium": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-14at11.15.18_de2a9a08-d282-4c6d-90c0-d9ea9e0d4aa8.webp",
+  "Asian Paints Royale Luxury": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at12.14.30.webp",
+  "Nerolac Beauty Little Master": "https://cdn.moglix.com/p/xzfRAqT3kITi3-xxlarge.jpg",
+  "Birla Opus Style Color Smart": "https://cdn.moglix.com/p/Poj3sp4f7KPSF-xxlarge.jpg",
+  "Asian Paints TruCare Interior Primer": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/Group68.webp",
+  "Birla White WallCare Putty": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at17.18.56.webp",
+  "Asian Paints Ace Sparc": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at15.49.54.webp",
+  "Asian Paints Ace": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at15.21.50.webp",
+  "Asian Paints Apex Dust Proof": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at14.57.06.webp",
+  "Asian Paints Apex Ultima": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at15.17.49.webp",
+  "Asian Paints Apex Ultima Protek": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at12.49.56.webp",
+  "Asian Paints WoodTech Melamyne Matt": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at19.21.14.webp",
+  "Asian Paints WoodTech Melamyne Glossy": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at19.20.32.webp",
+  "Asian Paints WoodTech PU Interior Matt": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at19.17.35.webp",
+  "Asian Paints WoodTech PU Exterior Glossy": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at19.12.53.webp",
+  "Asian Paints WoodTech Melamyne Sealer": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at19.18.42.webp",
+  "Asian Paints TruCare Wood Primer": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at17.52.51.webp",
+  "Asian Paints SmartCare Dampblock 2K": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-17at11.24.44.webp",
+  "Asian Paints SmartCare Hydroloc": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-17at10.51.34.webp",
+  "Asian Paints SmartCare Epoxy Triblock": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-17at10.49.46.webp",
+  "Asian Paints SmartCare Crackseal": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-17at12.46.04.webp",
+  "Birla White WallSeal Putty": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/OpenAIPlayground2026-12-16at17.39.01.webp",
+  "TruCare interior roller": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/9_inch_interior.webp",
+  "TruCare exterior roller": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/9_inch_exterior.webp",
+  "TruCare brush, 2 inch": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/TruCare_Brush_2_inch_430x_c3f629f6-b82a-4757-b1bd-1c7d74c6a176.webp",
+  "TruCare brush, 4 inch": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/TruCare_Brush_4_inch_430x_95554b54-8238-4746-b895-e7543bda7306.webp",
+  "Roller set with sleeve, handle and tray": "https://nstoolsindia.com/wp-content/uploads/2023/01/71WHsIGW7uS._SY741_.jpg",
+  "Roller tray": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/cso_1As.webp",
+  "Masking tape": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/Group107.webp",
+  "Putty blade": "https://cdn.shopify.com/s/files/1/0872/6095/4939/files/1_Putty_Blade_Stainless_Steel_main_image_6_inch.webp",
+};
 
 // What the Cost guide tab starts with.
 const FIRST_GUIDE = [

@@ -1,9 +1,9 @@
 // The product list. The paint supply page shows all four paint groups with tabs, and every other
 // page shows only its own products.
-import { on } from './state.js?v=a7133ee7';
-import { GROUPS, table } from './market.js?v=a7133ee7';
-import { num } from './money.js?v=a7133ee7';
-import { add, items, refresh, remove } from './cart.js?v=a7133ee7';
+import { on } from './state.js?v=004a7ddf';
+import { GROUPS, table } from './market.js?v=004a7ddf';
+import { num } from './money.js?v=004a7ddf';
+import { add, items, refresh, remove } from './cart.js?v=004a7ddf';
 
 // Shopify can send a smaller copy, which saves phones most of the download.
 function small(src) {

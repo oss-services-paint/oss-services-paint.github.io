@@ -1,6 +1,6 @@
 # Connect the website to your Google Sheet
 
-One sheet does two jobs. The `Leads` tab collects quote requests and carts. The `Prices` and `Cost guide` tabs hold the prices shown on the website.
+One sheet does two jobs. The `Leads` tab collects quote requests and carts. The `Prices` tab holds the product prices shown on the website. The `Cost guide` tab holds the rates behind the paint calculator.
 
 Takes about five minutes, once. You need a Google account. It is free.
 
@@ -53,6 +53,8 @@ To list a product in several sizes, add one row for each size with the same item
 ## Changing the cost in the paint calculator
 
 The `Cost guide` tab has one row for each grade: Economy, Premium and Luxury. The numbers are rupees for one sq ft of wall in two coats, with material and labour apart. Change them to your own rates and the calculator follows. Each coat above or below two changes the result by a quarter.
+
+Visitors do not see this cost. The calculator shows a **Get price** button that opens the quote request, and the cost arrives in the `Paint estimate` column of the lead. The rates are hidden from the page, not secret: the website still reads them, so someone technical could find them.
 
 ## Carts
 

@@ -1,12 +1,12 @@
 // Works without the motion libraries: painting, colours, menu, calculator, quote form.
-import { COLOURS, PARTS, on, onShow, paintPart, resetPhoto, savedColour, setColour, state } from './state.js?v=a7133ee7';
-import { guide, watchPrices } from './market.js?v=a7133ee7';
-import { money } from './money.js?v=a7133ee7';
-import { nudge, showTins } from './tins.js?v=a7133ee7';
-import { endpoint, newId, phoneOk, phoneText, send, source } from './lead.js?v=a7133ee7';
-import { startScenes } from './scenes.js?v=a7133ee7';
-import { startMixer } from './mixer.js?v=a7133ee7';
-import { adopt, cartText, items, open as openCart, totalText } from './cart.js?v=a7133ee7';
+import { COLOURS, PARTS, on, onShow, paintPart, resetPhoto, savedColour, setColour, state } from './state.js?v=004a7ddf';
+import { guide, watchPrices } from './market.js?v=004a7ddf';
+import { money } from './money.js?v=004a7ddf';
+import { nudge, showTins } from './tins.js?v=004a7ddf';
+import { endpoint, newId, phoneOk, phoneText, send, source } from './lead.js?v=004a7ddf';
+import { startScenes } from './scenes.js?v=004a7ddf';
+import { startMixer } from './mixer.js?v=004a7ddf';
+import { adopt, cartText, items, open as openCart, totalText } from './cart.js?v=004a7ddf';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -144,31 +144,30 @@ function packs(litres) {
 }
 let grade = 'Premium';
 const near = n => Math.max(100, Math.round(n / 100) * 100);
+const LOCK = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="3.5" y="8.5" width="13" height="9" rx="2" fill="currentColor"/><path d="M6.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+// The price is never drawn here. It goes to the team with the request, in calculate.cost.
 function drawCost(sqft) {
   const rows = $('#costRows'), by = 1 + (counts.coats - 2) * .25;
-  $('#cost').hidden = $('#costNote').hidden = !guide.length; calculate.cost = '';
+  $('#cost').hidden = $('#costNote').hidden = !guide.length; calculate.cost = calculate.grade = '';
   if (!guide.length) return;
   if (!guide.some(g => g.grade === grade)) grade = guide[0].grade;
   if (rows.dataset.for !== JSON.stringify(guide)) {
     rows.dataset.for = JSON.stringify(guide); rows.textContent = '';
     guide.forEach(g => {
-      const l = document.createElement('label'); l.className = 'cost-row';
-      l.innerHTML = '<input type="radio" name="grade"><span class="cost-name"><b></b><small></small></span><span class="cost-price"></span><span class="cmp-bar" aria-hidden="true"><i></i></span>';
-      $('b', l).textContent = g.grade; $('small', l).textContent = g.paint;
-      const i = $('input', l); i.value = g.grade; i.checked = g.grade === grade;
+      const row = document.createElement('div'); row.className = 'cost-row';
+      row.innerHTML = `<input type="radio" name="grade"><span class="cost-name"><b></b><small></small></span><button class="cost-lock" type="button">${LOCK}<span>Get price</span></button>`;
+      $('b', row).textContent = g.grade; $('small', row).textContent = g.paint;
+      const i = $('input', row); i.value = g.grade; i.checked = g.grade === grade;
+      i.setAttribute('aria-label', `${g.grade}, ${g.paint}`);
       i.addEventListener('change', () => { grade = g.grade; calculate(); });
-      rows.append(l);
+      const lock = $('button', row); lock.setAttribute('aria-label', `Get price for ${g.grade}, opens the quote request`);
+      lock.addEventListener('click', () => { grade = g.grade; i.checked = true; calculate(); toQuote(); });
+      rows.append(row);
     });
   }
-  const all = guide.map(g => g.cost.map(c => near(c * sqft * by))), most = Math.max(...all.map(c => c[1] + c[3]));
-  guide.forEach((g, n) => {
-    const [a, b, c, d] = all[n], row = rows.children[n];
-    $('.cost-price', row).textContent = money([a + c, b + d]);
-    $('i', row).style.setProperty('--a', `${(a + c) / most * 100}%`); $('i', row).style.setProperty('--b', `${(b + d) / most * 100}%`);
-    if (g.grade !== grade) return;
-    $('#costSplit').textContent = `${g.grade}: material ${money([a, b])}, labour ${money([c, d])}.`;
-    calculate.cost = `${g.grade}, approx ${money([a + c, b + d])} with labour and material`;
-  });
+  const [a, b, c, d] = guide.find(g => g.grade === grade).cost.map(n => near(n * sqft * by));
+  calculate.grade = `${grade} paint with labour`;
+  calculate.cost = `${grade}, approx ${money([a + c, b + d])} with labour and material`;
 }
 function calculate() {
   const v = k => { const n = +$('#r' + k).value; $('#o' + k).textContent = `${unit === 'm' ? n.toFixed(1) : n} ${unit}`; return unit === 'ft' ? n * FT : n; };
@@ -182,13 +181,14 @@ function calculate() {
   if (calculate.was) nudge(Math.max(-1.6, Math.min(1.6, (litres - calculate.was) * 1.1)));
   calculate.was = litres; showTins(mix);
   drawCost(area / FT / FT);
-  calculate.last = { litres, mix: mix.map(([p, n]) => `${n}x${p}L`).join(' + '), text: `${litres} L, ${counts.coats} ${counts.coats === 1 ? 'coat' : 'coats'}, room ${$('#oL').textContent} x ${$('#oW').textContent} x ${$('#oH').textContent}${$('#ceiling').checked ? ', with ceiling' : ''}${calculate.cost ? `. ${calculate.cost}` : ''}` };
+  calculate.last = { litres, mix: mix.map(([p, n]) => `${n}x${p}L`).join(' + '), text: `${litres} L, ${counts.coats} ${counts.coats === 1 ? 'coat' : 'coats'}, room ${$('#oL').textContent} x ${$('#oW').textContent} x ${$('#oH').textContent}${$('#ceiling').checked ? ', with ceiling' : ''}${calculate.grade ? `. ${calculate.grade}` : ''}`, cost: calculate.cost };
   $('#useEstimate').textContent = 'Add this to my quote';
 }
 $$('input[type=range]').forEach(r => r.addEventListener('input', calculate));
 $$('[name=unit]').forEach(r => r.addEventListener('change', () => setUnit(r.value, true)));
 $('#ceiling').addEventListener('change', calculate);
-$('#useEstimate').addEventListener('click', () => { state.estimate = calculate.last; drawJob(); goTo('#quote'); });
+const toQuote = () => { state.estimate = calculate.last; drawJob(); goTo('#quote'); };
+$('#useEstimate').addEventListener('click', toQuote);
 setUnit('ft');
 watchPrices(calculate);
 
@@ -299,7 +299,7 @@ function payload() {
     name: val('name'), phone: phoneText(val('phone')), email: val('email'), company: fields.segment.value === 'business' ? val('company') : '', city: val('city'),
     needs: $$('[name=needs]:checked').map(i => i.value).join(', '), size: val('size'), when: val('when'), message: val('message'),
     colours: chosen().map(([id, c]) => `${place(part(id))}: ${c.name} ${c.hex}`).join('; '),
-    estimate: state.estimate ? `${state.estimate.text} (${state.estimate.mix})` : '',
+    estimate: state.estimate ? `${state.estimate.text} (${state.estimate.mix})${state.estimate.cost ? `. ${state.estimate.cost}` : ''}` : '',
     consent: fields.consent.checked,
     cart: cartText(), cartTotal: totalText(), source: source(),
     website: val('website'), seconds: Math.round((Date.now() - opened) / 1000),

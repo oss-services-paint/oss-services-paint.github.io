@@ -1,6 +1,6 @@
 // The colour mixer. The wheel is seen from above, like stirring tint in a bucket: round the rim is
 // the hue, towards the middle the colour gets milkier, and the slider makes it darker or lighter.
-import { emit, fromHsv, mixed, nameOf, on, paintPart, setColour, state, toHsv } from './state.js?v=a7133ee7';
+import { emit, fromHsv, mixed, nameOf, on, paintPart, setColour, state, toHsv } from './state.js?v=004a7ddf';
 
 const $ = s => document.querySelector(s);
 const clamp = v => Math.min(1, Math.max(0, v));

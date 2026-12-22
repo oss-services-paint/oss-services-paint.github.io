@@ -295,18 +295,16 @@ input[type=range]::-moz-range-thumb{width:18px;height:32px;border-radius:5px;bac
 .calc-mix{font-weight:600;margin:14px 0 22px}
 .cost{border:0;padding:0;margin:8px 0 28px;width:100%;min-width:0}
 .cost legend{padding:0;font-weight:600;margin-bottom:12px}
-.cost-row{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 18px;align-items:center;padding:14px 16px 16px;border:2px solid var(--rule);border-radius:var(--r-s);cursor:pointer;transition:border-color .2s}
+.cost-row{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 18px;align-items:center;padding:14px 16px;border:2px solid var(--rule);border-radius:var(--r-s);cursor:pointer;transition:border-color .2s}
 .cost-row+.cost-row{margin-top:8px}
 .cost-row input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .cost-row:hover{border-color:#7A8784}
 .cost-row:has(:checked){border-color:var(--ink);background:#fff}
-.cost-row:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.cost-row:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 .cost-name b{display:block;font:900 27px/1.1 var(--display)}
 .cost-name small{font-size:15px;line-height:1.35;color:var(--soft);display:block}
-.cost-price{font:900 27px/1.1 var(--display);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-.cost-row .cmp-bar{grid-column:1/-1;height:10px;margin:10px 0 0}
-.cost-row:not(:has(:checked)) .cmp-bar i{background:#A9B5B0;box-shadow:none}
-.cost-split{margin-top:12px;font-weight:500}
+.cost-lock{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:var(--r-s);background:var(--ink);color:#fff;font-family:inherit;font-size:16px;font-weight:600;white-space:nowrap;cursor:pointer}
+.cost-lock:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .calc-note{margin-top:20px;font-size:15px;color:var(--soft);max-width:56ch}.calc-note+.calc-note{margin-top:10px}
 
 /* quote */
@@ -481,7 +479,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:32px;border-radius:5px;bac
 @media (max-width:380px){.nav-cta{text-transform:capitalize}.nav-cta span{display:none}}
 @media (max-width:350px){.mix-code{display:none}.mix-end .btn{flex:1}}
 @media (max-width:360px){.nav-cta{padding-inline:11px;font-size:15px}.side button{padding-inline:13px}.parts{gap:0 13px}}
-@media (max-width:420px){.cost-name b,.cost-price{font-size:23px}.cost-row{padding-inline:12px;column-gap:10px}}
+@media (max-width:420px){.cost-name b{font-size:23px}.cost-row{padding-inline:12px;column-gap:10px}}
 @media (max-width:600px){
   body{font-size:16px}
   .nav{gap:14px}.nav-cta{padding-inline:15px}.has-cart .nav-cta{display:none}

@@ -1,7 +1,7 @@
 // The photographs a visitor can paint: five houses and five rooms. Each paintable part is one image:
 // the wall's own light and shadow in grey, its outline in the alpha channel.
 // The chosen colour is multiplied with that grey, so shadows stay where the photo has them.
-import { HOUSES, PARTS, SETS, emit, on, onShow, paintPart, showPhoto, state } from './state.js?v=38e977a3';
+import { HOUSES, PARTS, SETS, emit, on, onShow, paintPart, showPhoto, state } from './state.js?v=af20ed23';
 
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = matchMedia('(max-width: 760px)').matches ? '-m' : '';
@@ -54,7 +54,27 @@ function middle(id, pic) {
   return [best[0] / m.w, best[1] / m.h];
 }
 
+// How far the paint has to travel, in pixels: from where it starts to the farthest bit of that wall in view.
+// A narrow wall then fills at the same pace as a wide one.
+function travel(id, pic, [ox, oy]) {
+  const m = reach.get(id), w = pic.offsetWidth, h = pic.offsetHeight;
+  if (!m) return .85 * Math.hypot(w, h) / Math.SQRT2;
+  const r = pic.getBoundingClientRect(), b = pic.parentElement.getBoundingClientRect();
+  let far = 0;
+  for (let y = 0; y < m.h; y += 3) for (let x = 0; x < m.w; x += 3) {
+    if (!m.at[y * m.w + x]) continue;
+    const px = r.left + x / m.w * r.width, py = r.top + y / m.h * r.height;
+    if (px < b.left || px > b.right || py < b.top || py > b.bottom) continue;
+    far = Math.max(far, Math.hypot((x / m.w - ox) * w, (y / m.h - oy) * h));
+  }
+  return Math.max(120, far) + 50;   // the wet edge is 46px wide and has to leave the wall too
+}
+
 export function startScenes() {
+  // Once the title is written its pen mask does nothing, and Safari would redraw it with every frame of paint.
+  const mark = document.querySelector('.hero-mark');
+  if (mark?.getAnimations) Promise.all(mark.getAnimations({ subtree: true }).map(a => a.finished)).then(() => mark.querySelector('g').removeAttribute('mask'), () => {});
+
   const pics = new Map([...document.querySelectorAll('[data-pic]')].map(el => [el.dataset.pic, el]));
   const picOf = p => pics.get(p.photo);
   const ready = new Map();   // part id -> its outline, loaded when its photo is first wanted
@@ -158,12 +178,11 @@ export function startScenes() {
     const [x, y] = origin || (reach.has(id) && middle(id, pic)) || reach.get(id)?.mid || [.5, .5], at = `at ${x * 100}% ${y * 100}%`;
     const done = () => old.forEach(o => o.remove());
     if (REDUCED) return done();
-    coat.animate([{ clipPath: `circle(0% ${at})` }, { clipPath: `circle(85% ${at})` }], { duration: 1500, easing: 'cubic-bezier(.35,.1,.3,1)' }).finished.then(done, done);
+    const far = travel(id, pic, [x, y]), duration = Math.min(1500, 700 + far * 1.6);
+    coat.animate([{ clipPath: `circle(0px ${at})` }, { clipPath: `circle(${far}px ${at})` }], { duration, easing: 'cubic-bezier(.35,.1,.3,1)' }).finished.then(done, done);
     const wet = document.createElement('span'); wet.className = 'wet';
     wet.style.cssText = `--m:${coat.style.getPropertyValue('--m')};--x:${x * 100}%;--y:${y * 100}%`; pic.append(wet);
-    // 85% of a clip circle is measured against the diagonal over root two
-    const far = .85 * Math.hypot(pic.offsetWidth, pic.offsetHeight) / Math.SQRT2;
-    wet.animate([{ '--r': '0px' }, { '--r': `${far}px` }], { duration: 1500, easing: 'cubic-bezier(.35,.1,.3,1)' }).finished.then(() => wet.remove(), () => wet.remove());
+    wet.animate([{ '--r': '0px' }, { '--r': `${far}px` }], { duration, easing: 'cubic-bezier(.35,.1,.3,1)' }).finished.then(() => wet.remove(), () => wet.remove());
   });
   // while a colour is being mixed the wet wall changes with it, without a new coat each time
   on('tint', ({ id, hex }) => { const c = [...picOf(PARTS.find(p => p.id === id)).querySelectorAll(`[data-coat="${id}"]`)].pop(); if (c) c.style.backgroundColor = hex; });

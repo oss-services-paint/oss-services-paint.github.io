@@ -1,8 +1,8 @@
 // One page for all six services: service.html?s=interior
-import { savedColour, setColour } from './state.js?v=38e977a3';
-import { SERVICES, watchPrices } from './market.js?v=38e977a3';
-import { shelf } from './products.js?v=38e977a3';
-import './cart.js?v=38e977a3';
+import { savedColour, setColour } from './state.js?v=af20ed23';
+import { SERVICES, watchPrices } from './market.js?v=af20ed23';
+import { shelf } from './products.js?v=af20ed23';
+import './cart.js?v=af20ed23';
 
 const $ = s => document.querySelector(s);
 const slug = new URLSearchParams(location.search).get('s'), svc = Object.hasOwn(SERVICES, slug) ? SERVICES[slug] : null;

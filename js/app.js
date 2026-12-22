@@ -1,12 +1,12 @@
 // Works without the motion libraries: painting, colours, menu, calculator, quote form.
-import { COLOURS, PARTS, on, onShow, paintPart, resetPhoto, savedColour, setColour, state } from './state.js?v=38e977a3';
-import { guide, watchPrices } from './market.js?v=38e977a3';
-import { money } from './money.js?v=38e977a3';
-import { nudge, showTins } from './tins.js?v=38e977a3';
-import { endpoint, newId, phoneOk, phoneText, send, source } from './lead.js?v=38e977a3';
-import { startScenes } from './scenes.js?v=38e977a3';
-import { startMixer } from './mixer.js?v=38e977a3';
-import { adopt, cartText, items, open as openCart, totalText } from './cart.js?v=38e977a3';
+import { COLOURS, PARTS, on, onShow, paintPart, resetPhoto, savedColour, setColour, state } from './state.js?v=af20ed23';
+import { guide, watchPrices } from './market.js?v=af20ed23';
+import { money } from './money.js?v=af20ed23';
+import { nudge, showTins } from './tins.js?v=af20ed23';
+import { endpoint, newId, phoneOk, phoneText, send, source } from './lead.js?v=af20ed23';
+import { startScenes } from './scenes.js?v=af20ed23';
+import { startMixer } from './mixer.js?v=af20ed23';
+import { adopt, cartText, items, open as openCart, totalText } from './cart.js?v=af20ed23';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
